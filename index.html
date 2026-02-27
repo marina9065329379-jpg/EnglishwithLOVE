@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English with Love | Репетитор английского</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&family=Pacifico&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #FF6B6B;
+            --secondary: #4ECDC4;
+            --accent: #FFE66D;
+            --dark: #292F36;
+            --light: #F7FFF7;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: #fff;
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+
+        /* --- Header / Hero Section --- */
+        header {
+            background: linear-gradient(45deg, #ff9a9e 0%, #fad0c4 99%, #fad0c4 100%);
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 2;
+            padding: 20px;
+        }
+
+        h1 {
+            font-size: 4rem;
+            font-weight: 900;
+            color: #fff;
+            text-shadow: 2px 2px 0px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            line-height: 1.1;
+        }
+
+        h1 span {
+            color: var(--dark);
+            background: #fff;
+            padding: 0 15px;
+            border-radius: 10px;
+            transform: rotate(-2deg);
+            display: inline-block;
+        }
+
+        .subtitle {
+            font-size: 2rem;
+            color: var(--dark);
+            margin-bottom: 40px;
+            font-weight: 700;
+            font-family: 'Pacifico', cursive;
+            color: var(--primary);
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .cta-button {
+            background-color: var(--primary);
+            color: white;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 800;
+            box-shadow: 0 10px 20px rgba(255, 107, 107, 0.4);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: inline-block;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 25px rgba(255, 107, 107, 0.6);
+        }
+
+        /* Floating Shapes */
+        .shape {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.6;
+            animation: float 6s ease-in-out infinite;
+        }
+        .shape-1 { width: 100px; height: 100px; background: var(--secondary); top: 10%; left: 10%; animation-delay: 0s; }
+        .shape-2 { width: 150px; height: 150px; background: var(--accent); bottom: 20%; right: 10%; animation-delay: 2s; }
+        .shape-3 { width: 60px; height: 60px; background: #fff; top: 20%; right: 20%; animation-delay: 4s; }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* --- About Section --- */
+        .section {
+            padding: 80px 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-img {
+            width: 100%;
+            height: 400px;
+            background-color: #ddd;
+            border-radius: 30px;
+            background-image: url('https://i.imgur.com/HEfwv62.jpeg');
+            background-size: cover;
+            background-position: center;
+            box-shadow: 20px 20px 0px var(--secondary);
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-weight: 800;
+        }
+
+        p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        /* --- Benefits Cards --- */
+        .benefits {
+            background-color: #f9f9f9;
+            border-radius: 40px;
+            padding: 60px 20px;
+            margin-top: 50px;
+        }
+
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+            border-bottom: 5px solid var(--accent);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .card h3 {
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        /* --- Pricing --- */
+        .pricing-section {
+            text-align: center;
+        }
+
+        .pricing-cards {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .price-card {
+            background: var(--dark);
+            color: white;
+            padding: 40px;
+            border-radius: 30px;
+            display: inline-block;
+            position: relative;
+            overflow: hidden;
+            min-width: 280px;
+            flex: 1;
+            max-width: 350px;
+        }
+
+        .price-card.featured {
+            background: linear-gradient(135deg, var(--primary) 0%, #ff8e8e 100%);
+            transform: scale(1.05);
+        }
+
+        .price-card::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            left: -50px;
+            width: 150px;
+            height: 150px;
+            background: var(--primary);
+            border-radius: 50%;
+            opacity: 0.2;
+        }
+
+        .price-card.featured::before {
+            background: var(--accent);
+        }
+
+        .price-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+
+        .price {
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--accent);
+            margin: 20px 0;
+        }
+
+        .price.free {
+            color: var(--secondary);
+        }
+
+        .price-card.featured .price {
+            color: #fff;
+        }
+
+        .price span {
+            font-size: 1rem;
+            color: #ccc;
+        }
+
+        .price-card.featured .price span {
+            color: rgba(255,255,255,0.8);
+        }
+
+        .features-list {
+            list-style: none;
+            margin-bottom: 30px;
+            text-align: left;
+        }
+
+        .features-list li {
+            margin-bottom: 10px;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .features-list li::before {
+            content: '✓';
+            color: var(--secondary);
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+
+        .price-card.featured .features-list li::before {
+            color: #fff;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background: var(--primary);
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 80px;
+        }
+
+        .social-links {
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            color: white;
+            margin: 10px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            border: 2px solid white;
+            padding: 12px 25px;
+            border-radius: 50px;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .social-links a:hover {
+            background: white;
+            color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            .about-grid { grid-template-columns: 1fr; }
+            .about-img { height: 300px; margin-bottom: 30px; }
+            header { clip-path: polygon(0 0, 100% 0, 100% 95%, 0 100%); }
+            .price-card.featured { transform: scale(1); }
+            .pricing-cards { flex-direction: column; align-items: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Hero Section -->
+    <header>
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+        
+        <div class="hero-content">
+            <h1>English_<span>with</span>_LOVE</h1>
+            <p class="subtitle">Обучение с увлечением ✨</p>
+            <a href="#contact" class="cta-button">Записаться на пробный урок</a>
+        </div>
+    </header>
+
+    <!-- About Section -->
+    <section class="section">
+        <div class="about-grid">
+            <div class="about-img"></div>
+            <div class="about-text">
+                <h2>Hi, I'm Marina! 👋</h2>
+                <p>Я не просто учу грамматике и лексике, я влюбляю ребят в английский язык. Моя методика основана на общении, играх, мультфильмах и реальных жизненных ситуациях.</p>
+                <p>🎓 <strong>Опыт:</strong> 5 лет преподавания.<br>
+                🇬 <strong>Уровень:</strong> C2 Proficiency.<br>
+                🎮 <strong>Подход:</strong> Без зубрежки, только практика.</p>
+            </div>
+        </div>
+
+        <!-- Benefits Cards -->
+        <div class="benefits">
+            <h2 style="text-align: center; margin-bottom: 40px;">Почему родители выбирают меня?</h2>
+            <div class="cards-container">
+                <div class="card">
+                    <span class="card-icon">🧸</span>
+                    <h3>Учимся играя</h3>
+                    <p>Никаких скучных учебников! Мы учим слова через песни, мультики и интерактивные игры. Ребенок даже не заметит, что учится.</p>
+                </div>
+                <div class="card">
+                    <span class="card-icon">🌟</span>
+                    <h3>Говорим с первого урока</h3>
+                    <p>Я помогаю детям преодолеть стеснение. Мы много болтаем и используем карточки, чтобы английский стал естественным.</p>
+                </div>
+                <div class="card">
+                    <span class="card-icon">❤️</span>
+                    <h3>Любовь к предмету</h3>
+                    <p>Моя главная цель — чтобы ребенок бежал на урок с радостью. Я создаю уютную атмосферу, где не страшно ошибиться.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="section pricing-section">
+        <h2>Стоимость занятий</h2>
+        <p>Индивидуальный подход к каждому ученику</p>
+        
+        <div class="pricing-cards">
+            <!-- Trial Tariff -->
+            <div class="price-card">
+                <h3>🎁 Пробный</h3>
+                <div class="price free">Бесплатно</div>
+                <ul class="features-list">
+                    <li>Продолжительность 30 минут</li>
+                    <li>Определяем уровень языка</li>
+                    <li>Определяем цели обучения</li>
+                    <li>Знакомство с методикой</li>
+                </ul>
+                <a href="#contact" class="cta-button" style="background: white; color: var(--dark);">Записаться</a>
+            </div>
+
+            <!-- Start Tariff -->
+            <div class="price-card featured">
+                <h3>🚀 Старт</h3>
+                <div class="price">1500₽ <span>/ 60 мин</span></div>
+                <ul class="features-list">
+                    <li>Индивидуальная программа</li>
+                    <li>Домашние задания в игровой форме</li>
+                    <li>Отчеты для родителей после урока</li>
+                    <li>Поддержка в мессенджере</li>
+                </ul>
+                <a href="#contact" class="cta-button" style="background: white; color: var(--dark);">Хочу заниматься</a>
+            </div>
+
+            <!-- Subscription Tariff -->
+            <div class="price-card">
+                <h3>💎 Абонемент</h3>
+                <div class="price">1200₽ <span>/ 60 мин</span></div>
+                <ul class="features-list">
+                    <li>Индивидуальная программа</li>
+                    <li>Домашние задания в игровой форме</li>
+                    <li>Отчеты для родителей после урока</li>
+                    <li>Поддержка в мессенджере</li>
+                    <li style="color: var(--accent); font-weight: bold;">🎉 Каждый третий урок бесплатно!</li>
+                </ul>
+                <a href="#contact" class="cta-button" style="background: white; color: var(--dark);">Выбрать абонемент</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer / Contact -->
+    <footer id="contact">
+        <h2>Готовы начать?</h2>
+        <p style="margin: 20px 0;">Напиши мне в любой мессенджер или оставь заявку.</p>
+        
+        <div class="social-links">
+            <a href="https://t.me/MarinaIzi97" target="_blank">Telegram</a>
+            <a href="https://vk.com/teachwithlove8" target="_blank">ВКонтакте</a>
+        </div>
+        <p style="margin-top: 40px; font-size: 0.8rem; opacity: 0.7;">© 2023 English with Love. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Simple smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
